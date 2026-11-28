@@ -993,6 +993,7 @@ let slides=[];const vis=()=>{slides=[...deck.querySelectorAll('.slide')].filter(
 let pres=false;vis();let saved=0,loaded=false;try{saved=+localStorage.getItem('yv-slide')||0}catch(e){}
 const setPres=v=>{const at=slides[cur];pres=v;document.documentElement.classList.toggle('pres',v);vis();const i=slides.indexOf(at);cur=i<0?0:i;deck.scrollLeft=cur*deck.clientWidth;update()};
 Promise.resolve(window.claude?.use?.('user')).then(u=>u?u.isOwner():false).then(o=>{if(o){setPres(true);if(saved)setTimeout(goSaved,80)}}).catch(()=>{});
+if(/conferencista/.test(location.search+location.hash))setTimeout(()=>setPres(true),0);
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='p'||e.key==='P')setPres(!pres)});
 const pad=n=>String(n).padStart(2,'0');
 let cur=0;
